@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MightyGreens — Vertical Integration + Tokenization (AR + Farms) | Dual Language</title>
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1a30; --text:#e8eefc; --muted:#a9b6d3; --line:#233255;
+      --accent:#23c55e; --accent2:#84cc16; --warn:#f59e0b; --danger:#ef4444; --ok:#22c55e;
+      --shadow: 0 18px 50px rgba(0,0,0,.35); --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text); line-height:1.45;
+      background:
+        radial-gradient(900px 500px at 15% 5%, rgba(35,197,94,.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 15%, rgba(132,204,22,.10), transparent 60%),
+        radial-gradient(900px 500px at 50% 110%, rgba(59,130,246,.10), transparent 55%),
+        var(--bg);
+    }
+    header{padding:34px 18px 10px; max-width:1180px; margin:0 auto;}
+    .topbar{display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;}
+    .brand{display:flex; gap:12px; align-items:center;}
+    .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(35,197,94,.28);flex:0 0 auto}
+    h1{margin:0; font-size:24px}
+    .subtitle{margin:10px 0 0; color:var(--muted); max-width:980px; font-size:14px}
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .pill{font-size:12px;color:#d8e4ff;border:1px solid rgba(255,255,255,.10);background:rgba(17,25,47,.55);padding:6px 10px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+    .dot{width:8px;height:8px;border-radius:99px;background:var(--accent2);box-shadow:0 0 0 3px rgba(132,204,22,.12)}
+    main{max-width:1180px;margin:0 auto;padding:0 18px 52px;display:grid;gap:16px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .card h2{font-size:16px;margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+    .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:720px){.twoCol{grid-template-columns:1fr}}
+    .box{border:1px dashed rgba(255,255,255,.14);background:rgba(15,26,48,.55);border-radius:14px;padding:12px}
+    .box h3{margin:0 0 6px;font-size:13px;color:#dfe8ff}
+    .box p{margin:0;font-size:13px;color:var(--muted)}
+    ul{margin:8px 0 0 18px;padding:0;color:var(--muted);font-size:13px}
+    li{margin:6px 0}
+    .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .kpi .k{border:1px solid rgba(255,255,255,.10);background:rgba(10,18,34,.55);border-radius:14px;padding:12px}
+    .k .label{font-size:12px;color:var(--muted)}
+    .k .value{font-size:16px;margin-top:4px}
+    .step{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .step:last-child{border-bottom:none}
+    .n{flex:0 0 auto;width:26px;height:26px;border-radius:10px;background:rgba(132,204,22,.16);border:1px solid rgba(132,204,22,.35);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:#dfffd5}
+    .step b{display:block;font-size:13px}
+    .step span{display:block;font-size:13px;color:var(--muted)}
+    .flow{display:grid;gap:10px}
+    .flowRow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+    @media(max-width:980px){.flowRow{grid-template-columns:1fr}.arrow{display:none}}
+    .node{border:1px solid rgba(255,255,255,.10);background:rgba(15,26,48,.60);border-radius:16px;padding:12px;min-height:84px}
+    .node h4{margin:0 0 4px;font-size:13px}
+    .node p{margin:0;font-size:12px;color:var(--muted)}
+    .arrow{display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:18px;user-select:none}
+    .tag{font-family:var(--mono);font-size:12px;color:#cfe4ff;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.22);padding:3px 8px;border-radius:999px;display:inline-block;margin-top:6px}
+    .warn{border:1px solid rgba(245,158,11,.28);background:rgba(245,158,11,.08);color:#ffe9c5}
+    .ok{border:1px solid rgba(34,197,94,.26);background:rgba(34,197,94,.08);color:#d8ffe9}
+    .danger{border:1px solid rgba(239,68,68,.30);background:rgba(239,68,68,.08);color:#ffd6d6}
+    .footer{color:var(--muted);font-size:12px;padding-top:8px}
+    .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px;border-radius:16px;border:1px solid rgba(132,204,22,.22);background:linear-gradient(90deg,rgba(35,197,94,.14),rgba(132,204,22,.08));margin-top:10px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(12,23,48,.65);color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+    .btn:hover{border-color:rgba(132,204,22,.35)}
+    .btn strong{color:#dfffd5}
+    .small{font-size:12px;color:var(--muted)}
+
+    /* Tabs */
+    .tabsWrap{max-width:1180px;margin:12px auto 0;padding:0 18px}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .tabBtn{
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(17,25,47,.55);
+      color:var(--text);
+      padding:10px 12px;border-radius:14px;cursor:pointer;font-size:13px;
+      display:inline-flex;gap:10px;align-items:center;user-select:none
+    }
+    .tabBtn:hover{border-color:rgba(132,204,22,.30)}
+    .tabBtn[aria-selected="true"]{border-color:rgba(132,204,22,.45);background:rgba(132,204,22,.12)}
+    .tabBadge{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#cfe4ff;background:rgba(59,130,246,.10)}
+    .panel{display:none}
+    .panel.active{display:block}
+
+    /* Language switch */
+    .langBox{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(17,25,47,.55);
+      padding:10px 12px;
+      border-radius:14px;
+    }
+    .langLabel{font-size:12px;color:var(--muted)}
+    .langBtn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(12,23,48,.65);
+      color: var(--text);
+      padding:8px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .langBtn:hover{border-color: rgba(132,204,22,.30)}
+    .langBtn.active{border-color: rgba(132,204,22,.45); background: rgba(132,204,22,.12);}
+    [data-lang]{display:none;}
+    .show-en [data-lang="en"]{display:block;}
+    .show-pt [data-lang="pt"]{display:block;}
+  </style>
+</head>
+
+<body class="show-en">
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div data-lang="en">
+            <h1>MightyGreens — Vertical Integration + Tokenization (AR + Farms)</h1>
+            <div class="subtitle">
+              Concept demo: MG vertically integrates substrate production, tokenizes MG-originated substrate receivables (AR),
+              and tokenizes the MG farms sold to operators (RWA-style) to reduce upfront friction and accelerate network growth.
+            </div>
+          </div>
+          <div data-lang="pt">
+            <h1>MightyGreens — Integração Vertical + Tokenização (AR + Fazendas)</h1>
+            <div class="subtitle">
+              Demo conceitual: a MG integra verticalmente a produção de substrato, tokeniza o AR de substrato originado pela MG,
+              e tokeniza as fazendas MG vendidas aos operadores (RWA) para reduzir barreiras de entrada e acelerar o crescimento da rede.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="langBox" role="group" aria-label="Language toggle">
+        <span class="langLabel" data-lang="en">Language</span>
+        <span class="langLabel" data-lang="pt">Idioma</span>
+        <button class="langBtn active" id="btnEN" type="button">EN</button>
+        <button class="langBtn" id="btnPT" type="button">PT-BR</button>
+      </div>
+    </div>
+
+    <div class="pillrow">
+      <div class="pill"><span class="dot"></span><span data-lang="en">Vertical integration: MG-owned substrate factory</span><span data-lang="pt">Integração vertical: fábrica de substrato da MG</span></div>
+      <div class="pill"><span class="dot"></span><span data-lang="en">Recurring revenue: substrate + SaaS + brand</span><span data-lang="pt">Receita recorrente: substrato + SaaS + marca</span></div>
+      <div class="pill"><span class="dot"></span><span data-lang="en">Tokenization #1: MG substrate AR pool</span><span data-lang="pt">Tokenização #1: pool de AR de substrato</span></div>
+      <div class="pill"><span class="dot"></span><span data-lang="en">Tokenization #2: MG farm RWA tokens</span><span data-lang="pt">Tokenização #2: tokens RWA das fazendas MG</span></div>
+    </div>
+  </header>
+
+  <div class="tabsWrap">
+    <div class="tabs" role="tablist" aria-label="MightyGreens tabs">
+      <button class="tabBtn" role="tab" id="tab-vi" aria-controls="panel-vi" aria-selected="true" data-tab="vi">
+        <span data-lang="en">Vertical integration model</span>
+        <span data-lang="pt">Modelo de integração vertical</span>
+        <span class="tabBadge">VI</span>
+      </button>
+
+      <button class="tabBtn" role="tab" id="tab-farm" aria-controls="panel-farm" aria-selected="false" data-tab="farm">
+        <span data-lang="en">MG farm tokenization</span>
+        <span data-lang="pt">Tokenização das fazendas MG</span>
+        <span class="tabBadge">RWA</span>
+      </button>
+
+      <button class="tabBtn" role="tab" id="tab-ar" aria-controls="panel-ar" aria-selected="false" data-tab="ar">
+        <span data-lang="en">Substrate AR tokenization</span>
+        <span data-lang="pt">Tokenização do AR de substrato</span>
+        <span class="tabBadge">AR</span>
+      </button>
+
+      <button class="tabBtn" role="tab" id="tab-risk" aria-controls="panel-risk" aria-selected="false" data-tab="risk">
+        <span data-lang="en">Risks & controls</span>
+        <span data-lang="pt">Riscos e controles</span>
+        <span class="tabBadge">CTRL</span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===================== PANEL: VI ===================== -->
+    <section class="panel active" id="panel-vi" role="tabpanel" aria-labelledby="tab-vi">
+      <section class="grid">
+        <div class="card">
+          <div data-lang="en">
+            <h2>1) What changes when MG vertically integrates</h2>
+            <p class="muted">
+              MG becomes an operating platform that sells a critical consumable (substrate) into a captive, growing network of MG farms.
+              Substrate becomes the core recurring revenue engine. Farm tokenization becomes an adoption accelerator (lower upfront friction),
+              while AR tokenization becomes the working-capital engine (keep the factory running and scaling).
+            </p>
+          </div>
+          <div data-lang="pt">
+            <h2>1) O que muda quando a MG integra verticalmente</h2>
+            <p class="muted">
+              A MG vira uma plataforma operacional que vende um insumo crítico (substrato) para uma rede crescente de fazendas MG.
+              O substrato vira o principal motor de recorrência. A tokenização das fazendas acelera adoção (reduz barreira de entrada),
+              enquanto a tokenização do AR vira o motor de capital de giro (para manter fábrica rodando e escalar).
+            </p>
+          </div>
+
+          <div class="twoCol" style="margin-top:12px;">
+            <div class="box">
+              <div data-lang="en">
+                <h3>Two token engines (different jobs)</h3>
+                <p><b>Farm RWA tokens:</b> help buyers finance/own farms. <b>Substrate AR tokens:</b> finance MG working capital (inputs → production → shipping).</p>
+                <span class="tag">Adoption + liquidity</span>
+              </div>
+              <div data-lang="pt">
+                <h3>Dois motores de token (funções diferentes)</h3>
+                <p><b>Tokens RWA da fazenda:</b> ajudam compradores a financiar/possuir fazendas. <b>Tokens de AR do substrato:</b> financiam capital de giro da MG (insumos → produção → entrega).</p>
+                <span class="tag">Adoção + liquidez</span>
+              </div>
+            </div>
+
+            <div class="box">
+              <div data-lang="en">
+                <h3>Why the flywheel works</h3>
+                <p>More farms → more substrate demand → more invoices → larger AR pool → more liquidity → more farms.</p>
+                <span class="tag">Flywheel</span>
+              </div>
+              <div data-lang="pt">
+                <h3>Por que o ciclo fecha</h3>
+                <p>Mais fazendas → mais demanda de substrato → mais faturas → maior pool de AR → mais liquidez → mais fazendas.</p>
+                <span class="tag">Flywheel</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta">
+            <div>
+              <div data-lang="en" style="font-size:13px;"><strong>Simple story:</strong> “We finance farm adoption and recycle cash via substrate invoices.”</div>
+              <div data-lang="pt" style="font-size:13px;"><strong>História simples:</strong> “Financiamos adoção das fazendas e reciclamos caixa via faturas de substrato.”</div>
+              <div class="small" data-lang="en">Concept only. Not an offer.</div>
+              <div class="small" data-lang="pt">Conceito. Não é oferta.</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn" href="#flow-vi"><strong data-lang="en">See VI flow</strong><strong data-lang="pt">Ver fluxo VI</strong> →</a>
+              <a class="btn" href="#flow-farm"><strong data-lang="en">See farm token flow</strong><strong data-lang="pt">Ver fluxo tokens fazenda</strong> →</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div data-lang="en">
+            <h2>2) Parties (integrated + tokenized)</h2>
+            <div class="step"><div class="n">MG</div><div><b>MightyGreens</b><span>Owns substrate factory; sells substrate; sells farms; licenses SaaS + brand; services token programs.</span></div></div>
+            <div class="step"><div class="n">OP</div><div><b>Farm operator / buyer</b><span>Buys/operates MG farm; purchases substrate; sells mushrooms; pays MG.</span></div></div>
+            <div class="step"><div class="n">CUS</div><div><b>Farm customers</b><span>Supermarkets / restaurants buying mushrooms (cashflow that supports operator economics).</span></div></div>
+            <div class="step"><div class="n">INV</div><div><b>Investors</b><span>Buy (i) farm RWA tokens and/or (ii) substrate AR tokens; paid via waterfalls.</span></div></div>
+            <div class="footer">Key shift: MG can structure the commercial + payment rails end-to-end.</div>
+          </div>
+
+          <div data-lang="pt">
+            <h2>2) Participantes (integrado + tokenizado)</h2>
+            <div class="step"><div class="n">MG</div><div><b>MightyGreens</b><span>Dona da fábrica; vende substrato; vende fazendas; licencia SaaS + marca; faz servicing dos tokens.</span></div></div>
+            <div class="step"><div class="n">OP</div><div><b>Operador / comprador</b><span>Compra/opera fazenda MG; compra substrato; vende cogumelos; paga a MG.</span></div></div>
+            <div class="step"><div class="n">CUS</div><div><b>Clientes do operador</b><span>Supermercados/restaurantes comprando cogumelos (caixa que sustenta a operação).</span></div></div>
+            <div class="step"><div class="n">INV</div><div><b>Investidores</b><span>Compram (i) tokens RWA da fazenda e/ou (ii) tokens do AR de substrato; recebem via waterfall.</span></div></div>
+            <div class="footer">Mudança-chave: MG pode desenhar comercial + trilhos de pagamento ponta a ponta.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card" id="flow-vi">
+        <div data-lang="en"><h2>3) End-to-end flow (physical + financial)</h2></div>
+        <div data-lang="pt"><h2>3) Fluxo ponta a ponta (físico + financeiro)</h2></div>
+
+        <div class="flow" style="margin-top:10px;">
+          <div class="flowRow">
+            <div class="node">
+              <div data-lang="en">
+                <h4>1. MG builds substrate factory</h4>
+                <p>Capex, capacity, QA, SKUs, logistics.</p>
+                <span class="tag">Factory ops</span>
+              </div>
+              <div data-lang="pt">
+                <h4>1. MG constrói a fábrica de substrato</h4>
+                <p>Capex, capacidade, QA, SKUs, logística.</p>
+                <span class="tag">Operação da fábrica</span>
+              </div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en">
+                <h4>2. MG sells farms to operators</h4>
+                <p>Turnkey build + training + SaaS + brand license.</p>
+                <span class="tag">Farm network</span>
+              </div>
+              <div data-lang="pt">
+                <h4>2. MG vende fazendas para operadores</h4>
+                <p>Implantação turnkey + treinamento + SaaS + licença de marca.</p>
+                <span class="tag">Rede de fazendas</span>
+              </div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en">
+                <h4>3. Operators reorder substrate</h4>
+                <p>Monthly/biweekly POs into MG factory.</p>
+                <span class="tag">Recurring demand</span>
+              </div>
+              <div data-lang="pt">
+                <h4>3. Operadores recompram substrato</h4>
+                <p>Pedidos mensais/quinzenais para a fábrica MG.</p>
+                <span class="tag">Demanda recorrente</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flowRow">
+            <div class="node">
+              <div data-lang="en">
+                <h4>4. MG ships substrate</h4>
+                <p>Standard SKUs, trackable batches, predictable fulfillment.</p>
+                <span class="tag">Batch QA</span>
+              </div>
+              <div data-lang="pt">
+                <h4>4. MG envia o substrato</h4>
+                <p>SKUs padronizados, lotes rastreáveis, entrega previsível.</p>
+                <span class="tag">QA por lote</span>
+              </div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en">
+                <h4>5. MG invoices operators (net 30/45)</h4>
+                <p>MG-originated substrate AR pool is created.</p>
+                <span class="tag">MG AR created</span>
+              </div>
+              <div data-lang="pt">
+                <h4>5. MG fatura operadores (30/45 dias)</h4>
+                <p>Cria-se o pool de AR de substrato originado pela MG.</p>
+                <span class="tag">AR da MG criado</span>
+              </div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en">
+                <h4>6. Two funding loops</h4>
+                <p>(A) Farm tokens help sell more farms. (B) AR tokens fund inputs + production + logistics.</p>
+                <span class="tag">Flywheel</span>
+              </div>
+              <div data-lang="pt">
+                <h4>6. Dois loops de funding</h4>
+                <p>(A) Tokens da fazenda ajudam a vender mais fazendas. (B) Tokens do AR financiam insumos + produção + logística.</p>
+                <span class="tag">Flywheel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px; box-shadow:none; background:transparent; border:0; padding:0;">
+          <div data-lang="en"><h2>4) MG revenue stack (integrated + tokenized)</h2></div>
+          <div data-lang="pt"><h2>4) Receita da MG (integrado + tokenizado)</h2></div>
+
+          <div class="kpi">
+            <div class="k">
+              <div data-lang="en"><div class="label">Farm sale</div><div class="value">One-time margin</div><div class="small">Installation + deployment.</div></div>
+              <div data-lang="pt"><div class="label">Venda da fazenda</div><div class="value">Margem pontual</div><div class="small">Implantação + entrega.</div></div>
+            </div>
+            <div class="k">
+              <div data-lang="en"><div class="label">Software (SaaS)</div><div class="value">Monthly subscription</div><div class="small">Ops + QA + planning.</div></div>
+              <div data-lang="pt"><div class="label">Software (SaaS)</div><div class="value">Assinatura mensal</div><div class="small">Operação + QA + planejamento.</div></div>
+            </div>
+            <div class="k">
+              <div data-lang="en"><div class="label">Brand license</div><div class="value">Royalty or fixed fee</div><div class="small">Standards + marketing.</div></div>
+              <div data-lang="pt"><div class="label">Licença de marca</div><div class="value">Royalty ou fee</div><div class="small">Padrões + marketing.</div></div>
+            </div>
+            <div class="k">
+              <div data-lang="en"><div class="label">Substrate sales</div><div class="value">High-frequency gross margin</div><div class="small">Largest recurring driver.</div></div>
+              <div data-lang="pt"><div class="label">Venda de substrato</div><div class="value">Margem recorrente</div><div class="small">Maior motor de recorrência.</div></div>
+            </div>
+            <div class="k">
+              <div data-lang="en"><div class="label">Token servicing + platform fees</div><div class="value">Ongoing fees</div><div class="small">Reporting, servicing, audits, payment rails.</div></div>
+              <div data-lang="pt"><div class="label">Servicing + taxas da plataforma</div><div class="value">Fees recorrentes</div><div class="small">Relatórios, servicing, auditoria, trilhos de pagamento.</div></div>
+            </div>
+            <div class="k">
+              <div data-lang="en"><div class="label">Maintenance</div><div class="value">Annual contract</div><div class="small">Preventive + corrective maintenance.</div></div>
+              <div data-lang="pt"><div class="label">Manutenção</div><div class="value">Contrato anual</div><div class="small">Preventiva + corretiva.</div></div>
+            </div>
+          </div>
+
+          <div class="box warn" style="margin-top:12px;">
+            <div data-lang="en">
+              <h3>Reality check</h3>
+              <p>Tokenization doesn’t fix a weak operation. Quality, uptime, and tight contracts are non-negotiable.</p>
+            </div>
+            <div data-lang="pt">
+              <h3>Checagem de realidade</h3>
+              <p>Tokenização não conserta operação fraca. Qualidade, uptime e contratos bem amarrados são inegociáveis.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== PANEL: FARM TOKENIZATION ===================== -->
+    <section class="panel" id="panel-farm" role="tabpanel" aria-labelledby="tab-farm">
+      <section class="grid">
+        <div class="card">
+          <div data-lang="en">
+            <h2>MG farm tokenization (RWA-style) — sold to buyers who also buy MG substrate</h2>
+            <p class="muted">
+              MG finds a buyer/operator for an MG farm. The farm asset is tokenized (typically via an SPV structure),
+              and the token program is supported by the farm’s operating cashflows (e.g., buyer invoices to supermarkets/restaurants),
+              while MG keeps recurring revenue via substrate, SaaS, maintenance, and brand licensing.
+            </p>
+          </div>
+          <div data-lang="pt">
+            <h2>Tokenização das fazendas MG (RWA) — vendidas a compradores que também compram substrato MG</h2>
+            <p class="muted">
+              A MG encontra um comprador/operador para uma fazenda MG. O ativo é tokenizado (tipicamente via uma estrutura tipo SPV),
+              e o programa de tokens é suportado pelos fluxos de caixa da operação (ex.: faturas do operador para supermercados/restaurantes),
+              enquanto a MG mantém recorrência via substrato, SaaS, manutenção e licença de marca.
+            </p>
+          </div>
+
+          <div class="twoCol" style="margin-top:12px;">
+            <div class="box">
+              <div data-lang="en">
+                <h3>What gets tokenized</h3>
+                <p>
+                  The farm asset (equipment + buildout + operating rights per contract), represented through an SPV or equivalent structure.
+                  Tokens represent an interest in the asset/cashflow waterfall (structure defined by user / counsel).
+                </p>
+                <span class="tag">Farm RWA tokens</span>
+              </div>
+              <div data-lang="pt">
+                <h3>O que é tokenizado</h3>
+                <p>
+                  O ativo fazenda (equipamentos + implantação + direitos operacionais conforme contrato), representado via SPV ou estrutura equivalente.
+                  Tokens representam participação no waterfall do ativo/fluxo (estrutura definida pelo usuário / jurídico).
+                </p>
+                <span class="tag">Tokens RWA da fazenda</span>
+              </div>
+            </div>
+
+            <div class="box">
+              <div data-lang="en">
+                <h3>Why it helps MG</h3>
+                <p>
+                  It reduces buyer friction (financing path) and accelerates farm deployments—creating more locked-in substrate demand.
+                  MG monetizes: farm sale margin + recurring consumables + recurring fees.
+                </p>
+                <span class="tag">Adoption accelerator</span>
+              </div>
+              <div data-lang="pt">
+                <h3>Por que ajuda a MG</h3>
+                <p>
+                  Reduz fricção do comprador (caminho de financiamento) e acelera implantações—criando mais demanda travada de substrato.
+                  A MG monetiza: margem da venda + consumíveis + fees recorrentes.
+                </p>
+                <span class="tag">Acelerador de adoção</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta">
+            <div>
+              <div data-lang="en" style="font-size:13px;"><strong>Key integration point:</strong> farm buyers are also MG substrate buyers (recurring contract).</div>
+              <div data-lang="pt" style="font-size:13px;"><strong>Ponto-chave:</strong> compradores da fazenda também compram substrato MG (contrato recorrente).</div>
+              <div class="small" data-lang="en">This ties asset adoption directly to consumables demand.</div>
+              <div class="small" data-lang="pt">Isso conecta adoção do ativo com demanda de consumíveis.</div>
+            </div>
+            <a class="btn" href="#flow-farm"><strong data-lang="en">See farm token flow</strong><strong data-lang="pt">Ver fluxo tokens fazenda</strong> →</a>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div data-lang="en">
+            <h2>MG makes money (farm tokenization)</h2>
+            <div class="step"><div class="n">$</div><div><b>Farm sale margin</b><span>MG sells the farm (cash at close or financed by token proceeds).</span></div></div>
+            <div class="step"><div class="n">%</div><div><b>Brand + SaaS fees</b><span>Monthly/annual fees tied to standards and reporting.</span></div></div>
+            <div class="step"><div class="n">∞</div><div><b>Substrate recurring</b><span>Farm must buy shiitake substrate from MG under contract.</span></div></div>
+            <div class="step"><div class="n">🛠</div><div><b>Maintenance</b><span>Ongoing service contract (quality + uptime).</span></div></div>
+            <div class="footer">Tokenization is not the revenue story; it is the adoption and liquidity story.</div>
+          </div>
+
+          <div data-lang="pt">
+            <h2>Como a MG ganha (tokenização da fazenda)</h2>
+            <div class="step"><div class="n">$</div><div><b>Margem na venda</b><span>MG vende a fazenda (à vista no fechamento ou via recursos dos tokens).</span></div></div>
+            <div class="step"><div class="n">%</div><div><b>Licença + SaaS</b><span>Fees mensais/anuais ligados a padrões e reporting.</span></div></div>
+            <div class="step"><div class="n">∞</div><div><b>Substrato recorrente</b><span>Fazenda compra substrato shiitake da MG sob contrato.</span></div></div>
+            <div class="step"><div class="n">🛠</div><div><b>Manutenção</b><span>Contrato recorrente (qualidade + uptime).</span></div></div>
+            <div class="footer">Tokenização não é a história da receita; é a história da adoção e liquidez.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card" id="flow-farm">
+        <div data-lang="en"><h2>Farm token flow — buyer → tokenization → operations → waterfall</h2></div>
+        <div data-lang="pt"><h2>Fluxo tokens da fazenda — comprador → tokenização → operação → waterfall</h2></div>
+
+        <div class="flow" style="margin-top:10px;">
+          <div class="flowRow">
+            <div class="node">
+              <div data-lang="en">
+                <h4>1. MG identifies buyer/operator</h4>
+                <p>Buyer wants an MG farm but prefers financing vs full cash upfront.</p>
+                <span class="tag">Buyer pipeline</span>
+              </div>
+              <div data-lang="pt">
+                <h4>1. MG identifica comprador/operador</h4>
+                <p>Comprador quer uma fazenda MG, mas prefere financiamento vs pagar tudo à vista.</p>
+                <span class="tag">Pipeline</span>
+              </div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en">
+                <h4>2. Farm asset is structured for tokenization</h4>
+                <p>SPV/structure holds the asset + contracts; tokens map to a defined waterfall.</p>
+                <span class="tag">RWA structure</span>
+              </div>
+              <div data-lang="pt">
+                <h4>2. Ativo é estruturado para tokenização</h4>
+                <p>SPV/estrutura detém o ativo + contratos; tokens seguem um waterfall definido.</p>
+                <span class="tag">Estrutura RWA</span>
+              </div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en">
+                <h4>3. Tokens are issued to investors</h4>
+                <p>Proceeds fund the farm purchase/buildout and/or pay MG at closing (net fees).</p>
+                <span class="tag">Issuance</span>
+              </div>
+              <div data-lang="pt">
+                <h4>3. Tokens são emitidos a investidores</h4>
+                <p>Recursos financiam compra/implantação e/ou pagam MG no fechamento (líquido de taxas).</p>
+                <span class="tag">Emissão</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flowRow">
+            <div class="node">
+              <div data-lang="en">
+                <h4>4. Farm operates under MG standards</h4>
+                <p>Operator runs the farm; MG provides SOPs, QA, software, and maintenance.</p>
+                <span class="tag">Operations</span>
+              </div>
+              <div data-lang="pt">
+                <h4>4. Operação sob padrões MG</h4>
+                <p>Operador roda a fazenda; MG entrega SOPs, QA, software e manutenção.</p>
+                <span class="tag">Operação</span>
+              </div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en">
+                <h4>5. Farm sells to customers (cashflows)</h4>
+                <p>Supermarkets/restaurants pay invoices; funds go to a controlled account (if designed).</p>
+                <span class="tag">Cashflow</span>
+              </div>
+              <div data-lang="pt">
+                <h4>5. Venda para clientes (caixa)</h4>
+                <p>Supermercados/restaurantes pagam; recursos vão para conta controlada (se desenhado).</p>
+                <span class="tag">Cashflow</span>
+              </div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en">
+                <h4>6. Waterfall pays token holders</h4>
+                <p>Principal + yield first, then reserves, then operator residual (per structure).</p>
+                <span class="tag">Distribution</span>
+              </div>
+              <div data-lang="pt">
+                <h4>6. Waterfall paga token holders</h4>
+                <p>Principal + retorno primeiro, depois reservas, depois residual do operador (conforme estrutura).</p>
+                <span class="tag">Distribuição</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="twoCol" style="margin-top:12px;">
+          <div class="box warn">
+            <div data-lang="en">
+              <h3>Where the structure usually breaks</h3>
+              <p>Poor monitoring + weak covenants = underperformance gets detected too late. Fix: tight reporting + triggers + step-in rights.</p>
+            </div>
+            <div data-lang="pt">
+              <h3>Onde a estrutura costuma quebrar</h3>
+              <p>Monitoramento fraco + covenants frouxos = performance ruim só aparece tarde. Solução: reporting + gatilhos + step-in.</p>
+            </div>
+          </div>
+          <div class="box ok">
+            <div data-lang="en">
+              <h3>Integration advantage</h3>
+              <p>MG controls inputs (substrate), SOPs, and QA—reducing operational variance and improving investor comfort.</p>
+            </div>
+            <div data-lang="pt">
+              <h3>Vantagem da integração</h3>
+              <p>A MG controla insumo (substrato), SOPs e QA—reduz variância operacional e melhora conforto do investidor.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="box warn" style="margin-top:12px;">
+          <div data-lang="en">
+            <h3>Important note for the coder / presenter</h3>
+            <p>
+              Do not claim securities/compliance outcomes in this demo. Present as a conceptual structure requiring legal, regulatory,
+              tax, and platform design (SPV, custody, disclosures, servicing). Keep wording educational.
+            </p>
+          </div>
+          <div data-lang="pt">
+            <h3>Nota importante (para demo)</h3>
+            <p>
+              Não prometer resultados de compliance neste demo. Apresentar como estrutura conceitual que exige desenho jurídico,
+              regulatório e tributário (SPV, custódia, divulgação, servicing). Linguagem educativa.
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== PANEL: AR ===================== -->
+    <section class="panel" id="panel-ar" role="tabpanel" aria-labelledby="tab-ar">
+      <section class="grid">
+        <div class="card">
+          <div data-lang="en">
+            <h2>Substrate AR tokenization (MG-originated receivables)</h2>
+            <p class="muted">
+              Instead of tokenizing supermarket invoices (operator AR), MG tokenizes its own substrate invoices (MG → operators).
+              This is cleaner because MG controls SKUs, invoicing documentation, and can bake payment controls into operator agreements.
+            </p>
+          </div>
+          <div data-lang="pt">
+            <h2>Tokenização do AR de substrato (recebíveis originados pela MG)</h2>
+            <p class="muted">
+              Em vez de tokenizar faturas de supermercados (AR do operador), a MG tokeniza as próprias faturas de substrato (MG → operadores).
+              Isso tende a ser mais “limpo” porque a MG controla SKUs, documentação e pode embutir controles de pagamento nos contratos.
+            </p>
+          </div>
+
+          <div class="twoCol" style="margin-top:12px;">
+            <div class="box">
+              <div data-lang="en">
+                <h3>What’s being tokenized</h3>
+                <p>
+                  A pool of eligible MG substrate invoices (AR) to multiple operators (net 30/45), with eligibility rules,
+                  concentration caps, aging limits, reserves, and a controlled payment flow.
+                </p>
+                <span class="tag">Eligible invoice pool</span>
+              </div>
+              <div data-lang="pt">
+                <h3>O que é tokenizado</h3>
+                <p>
+                  Um pool de faturas elegíveis de substrato (AR) da MG para vários operadores (30/45 dias), com regras de elegibilidade,
+                  limites de concentração, aging, reservas e fluxo controlado de pagamento.
+                </p>
+                <span class="tag">Pool elegível</span>
+              </div>
+            </div>
+
+            <div class="box">
+              <div data-lang="en">
+                <h3>What proceeds fund</h3>
+                <p>Raw materials procurement, factory operating costs, inventory buffers, and logistics—supporting growth without cash crunch.</p>
+                <span class="tag">Working-capital loop</span>
+              </div>
+              <div data-lang="pt">
+                <h3>Para que servem os recursos</h3>
+                <p>Compra de insumos, custos da fábrica, buffers de estoque e logística—sustentando crescimento sem apertar o caixa.</p>
+                <span class="tag">Loop de capital de giro</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta">
+            <div>
+              <div data-lang="en" style="font-size:13px;"><strong>Design goal:</strong> make it revolving (issue → collect → repay → reissue).</div>
+              <div data-lang="pt" style="font-size:13px;"><strong>Objetivo do desenho:</strong> ser rotativo (emitir → receber → pagar → reemitir).</div>
+              <div class="small" data-lang="en">Tenor matches invoice terms (e.g., 30–60 days) with continuous rolling.</div>
+              <div class="small" data-lang="pt">Prazo acompanha as faturas (ex.: 30–60 dias) com rolagem contínua.</div>
+            </div>
+            <a class="btn" href="#flow-ar"><strong data-lang="en">See AR token flow</strong><strong data-lang="pt">Ver fluxo do token AR</strong> →</a>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div data-lang="en">
+            <h2>Typical underwriting rules</h2>
+            <div class="step"><div class="n">ELIG</div><div><b>Invoice eligibility</b><span>Only delivered/accepted substrate; clean docs; no disputes.</span></div></div>
+            <div class="step"><div class="n">CAP</div><div><b>Concentration caps</b><span>Max % per operator; max % per region; SKU class limits.</span></div></div>
+            <div class="step"><div class="n">AGE</div><div><b>Aging limits</b><span>Exclude late buckets; step-down advance rates as aging worsens.</span></div></div>
+            <div class="step"><div class="n">RES</div><div><b>Reserves</b><span>Loss reserve + dispute reserve + maintenance reserve.</span></div></div>
+            <div class="footer">Advance-rate discipline is the difference between finance and fantasy.</div>
+          </div>
+
+          <div data-lang="pt">
+            <h2>Regras típicas de underwriting</h2>
+            <div class="step"><div class="n">ELIG</div><div><b>Elegibilidade</b><span>Somente substrato entregue/aceito; docs limpos; sem disputa.</span></div></div>
+            <div class="step"><div class="n">CAP</div><div><b>Concentração</b><span>% máximo por operador; % por região; limites por classe de SKU.</span></div></div>
+            <div class="step"><div class="n">AGE</div><div><b>Aging</b><span>Exclui atrasados; reduz advance rate conforme envelhece.</span></div></div>
+            <div class="step"><div class="n">RES</div><div><b>Reservas</b><span>Reserva de perdas + disputas + manutenção.</span></div></div>
+            <div class="footer">Disciplina de advance rate é a diferença entre finanças e ilusão.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card" id="flow-ar">
+        <div data-lang="en"><h2>Flow (AR token) — invoice-to-cash engine</h2></div>
+        <div data-lang="pt"><h2>Fluxo (token AR) — motor de fatura para caixa</h2></div>
+
+        <div class="flow" style="margin-top:10px;">
+          <div class="flowRow">
+            <div class="node">
+              <div data-lang="en"><h4>1. MG ships substrate</h4><p>Batch IDs + QA data + proof of delivery.</p><span class="tag">Evidence pack</span></div>
+              <div data-lang="pt"><h4>1. MG envia o substrato</h4><p>IDs de lote + dados de QA + comprovante de entrega.</p><span class="tag">Pacote de evidência</span></div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en"><h4>2. MG invoices operator (net 30/45)</h4><p>Invoice enters eligible pool if it meets rules.</p><span class="tag">AR pool</span></div>
+              <div data-lang="pt"><h4>2. MG fatura o operador (30/45)</h4><p>Entra no pool elegível se cumprir as regras.</p><span class="tag">Pool de AR</span></div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en"><h4>3. Tokens issued against AR pool</h4><p>Investors fund; MG receives cash upfront (net fees).</p><span class="tag">Issuance</span></div>
+              <div data-lang="pt"><h4>3. Emissão de tokens contra o pool</h4><p>Investidores aportam; MG recebe caixa à vista (líquido de taxas).</p><span class="tag">Emissão</span></div>
+            </div>
+          </div>
+
+          <div class="flowRow">
+            <div class="node">
+              <div data-lang="en"><h4>4. MG funds factory ops</h4><p>Raw inputs + payroll + production + logistics buffers.</p><span class="tag">Use of proceeds</span></div>
+              <div data-lang="pt"><h4>4. MG financia operação</h4><p>Insumos + equipe + produção + buffers logísticos.</p><span class="tag">Uso dos recursos</span></div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en"><h4>5. Operators pay invoices</h4><p>Payments land in a controlled account (escrow/waterfall).</p><span class="tag">Controlled settlement</span></div>
+              <div data-lang="pt"><h4>5. Operadores pagam as faturas</h4><p>Pagamentos caem em conta controlada (escrow/waterfall).</p><span class="tag">Liquidação controlada</span></div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="node">
+              <div data-lang="en"><h4>6. Waterfall pays investors</h4><p>Principal + yield, then reserves, then residual to MG.</p><span class="tag">Distribution</span></div>
+              <div data-lang="pt"><h4>6. Waterfall paga investidores</h4><p>Principal + retorno, depois reservas, depois residual para a MG.</p><span class="tag">Distribuição</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="twoCol" style="margin-top:12px;">
+          <div class="box warn">
+            <div data-lang="en"><h3>Common failure mode</h3><p>Operators fall behind → AR stretches → engine stalls. Fix: limits, deposits, step-down terms, early triggers.</p></div>
+            <div data-lang="pt"><h3>Falha comum</h3><p>Operadores atrasam → AR envelhece → motor trava. Solução: limites, depósitos, step-down e gatilhos antecipados.</p></div>
+          </div>
+          <div class="box ok">
+            <div data-lang="en"><h3>Why MG has leverage</h3><p>MG can tie supply terms, brand license and software access to payment compliance (contractual + operational leverage).</p></div>
+            <div data-lang="pt"><h3>Por que a MG tem alavancagem</h3><p>A MG pode atrelar termos de fornecimento, licença de marca e acesso ao software à adimplência (alavancagem contratual + operacional).</p></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== PANEL: RISK ===================== -->
+    <section class="panel" id="panel-risk" role="tabpanel" aria-labelledby="tab-risk">
+      <section class="grid">
+        <div class="card">
+          <div data-lang="en">
+            <h2>Risks introduced by integration + tokenization</h2>
+          </div>
+          <div data-lang="pt">
+            <h2>Riscos trazidos por integração + tokenização</h2>
+          </div>
+
+          <div class="twoCol">
+            <div class="box danger">
+              <div data-lang="en">
+                <h3>Primary risks</h3>
+                <ul>
+                  <li>Factory downtime / yield issues (substrate quality)</li>
+                  <li>Raw material volatility and supply interruptions</li>
+                  <li>Inventory and 90-day cycle planning errors</li>
+                  <li>Operator credit risk (substrate AR)</li>
+                  <li>Farm underperformance (RWA cashflow support)</li>
+                  <li>Legal/regulatory/servicing complexity for token programs</li>
+                </ul>
+              </div>
+              <div data-lang="pt">
+                <h3>Riscos principais</h3>
+                <ul>
+                  <li>Paradas de fábrica / rendimento (qualidade do substrato)</li>
+                  <li>Volatilidade e ruptura de insumos</li>
+                  <li>Erros de planejamento (ciclo de 90 dias)</li>
+                  <li>Risco de crédito do operador (AR do substrato)</li>
+                  <li>Baixa performance da fazenda (suporte de caixa do RWA)</li>
+                  <li>Complexidade jurídica/regulatória/servicing dos tokens</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="box ok">
+              <div data-lang="en">
+                <h3>Controls that make it investable</h3>
+                <ul>
+                  <li>Standard SKUs + QA + batch traceability</li>
+                  <li>Capacity planning + buffers for 90-day colonization cycle</li>
+                  <li>Credit limits + deposits + step-down terms</li>
+                  <li>Controlled accounts (escrow/waterfall), reserves, triggers</li>
+                  <li>Operational monitoring + audits + reporting pack</li>
+                  <li>Step-in rights + maintenance contracts tied to compliance</li>
+                </ul>
+              </div>
+              <div data-lang="pt">
+                <h3>Controles que tornam investível</h3>
+                <ul>
+                  <li>SKUs padronizados + QA + rastreio por lote</li>
+                  <li>Planejamento + buffers para ciclo de 90 dias</li>
+                  <li>Limites de crédito + depósitos + step-down</li>
+                  <li>Contas controladas (escrow/waterfall), reservas e gatilhos</li>
+                  <li>Monitoramento operacional + auditoria + reporting</li>
+                  <li>Step-in + manutenção atrelada à conformidade</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta">
+            <div>
+              <div data-lang="en" style="font-size:13px;"><strong>Investor framing:</strong> “Finance eligible assets and invoices, with tight servicing and triggers.”</div>
+              <div data-lang="pt" style="font-size:13px;"><strong>Frase para investidor:</strong> “Financiar ativos e faturas elegíveis, com servicing e gatilhos rígidos.”</div>
+              <div class="small" data-lang="en">Educational only. Not legal/financial advice, not an offer.</div>
+              <div class="small" data-lang="pt">Apenas educativo. Não é aconselhamento nem oferta.</div>
+            </div>
+            <a class="btn" href="#checklist"><strong data-lang="en">See checklist</strong><strong data-lang="pt">Ver checklist</strong> →</a>
+          </div>
+        </div>
+
+        <aside class="card" id="checklist">
+          <div data-lang="en">
+            <h2>Minimum checklist to move beyond “concept”</h2>
+            <div class="step"><div class="n">1</div><div><b>Contracts</b><span>Farm sale, brand/SaaS, maintenance, substrate supply, dispute terms.</span></div></div>
+            <div class="step"><div class="n">2</div><div><b>Payment controls</b><span>Escrow/waterfall, mandatory routing, triggers, reserves.</span></div></div>
+            <div class="step"><div class="n">3</div><div><b>Eligibility rules</b><span>For AR pool: clean delivery proof, aging limits, concentration caps.</span></div></div>
+            <div class="step"><div class="n">4</div><div><b>Servicing + reporting</b><span>Monthly pack: AR aging, farm KPIs, exceptions, performance.</span></div></div>
+            <div class="step"><div class="n">5</div><div><b>Monitoring</b><span>QA audits, maintenance logs, and operational telemetry (where applicable).</span></div></div>
+            <div class="footer">Keep this demo educational and conservative.</div>
+          </div>
+
+          <div data-lang="pt">
+            <h2>Checklist mínimo para sair do “conceito”</h2>
+            <div class="step"><div class="n">1</div><div><b>Contratos</b><span>Venda da fazenda, marca/SaaS, manutenção, fornecimento de substrato, disputas.</span></div></div>
+            <div class="step"><div class="n">2</div><div><b>Controle de pagamento</b><span>Escrow/waterfall, roteamento obrigatório, gatilhos, reservas.</span></div></div>
+            <div class="step"><div class="n">3</div><div><b>Elegibilidade</b><span>Para AR: prova de entrega, aging, limites de concentração.</span></div></div>
+            <div class="step"><div class="n">4</div><div><b>Servicing + reporting</b><span>Pacote mensal: aging, KPIs da fazenda, exceções, performance.</span></div></div>
+            <div class="step"><div class="n">5</div><div><b>Monitoramento</b><span>Auditorias de QA, logs de manutenção, telemetria (quando aplicável).</span></div></div>
+            <div class="footer">Mantenha o demo educativo e conservador.</div>
+          </div>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const body = document.body;
+      const btnEN = document.getElementById('btnEN');
+      const btnPT = document.getElementById('btnPT');
+
+      function setLang(lang){
+        body.classList.toggle('show-en', lang === 'en');
+        body.classList.toggle('show-pt', lang === 'pt');
+        btnEN.classList.toggle('active', lang === 'en');
+        btnPT.classList.toggle('active', lang === 'pt');
+        localStorage.setItem('mg_lang', lang);
+      }
+
+      // Tabs
+      const tabButtons = Array.from(document.querySelectorAll('.tabBtn'));
+      const panels = {
+        vi:   document.getElementById('panel-vi'),
+        farm: document.getElementById('panel-farm'),
+        ar:   document.getElementById('panel-ar'),
+        risk: document.getElementById('panel-risk'),
+      };
+
+      function activateTab(key){
+        tabButtons.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === key)));
+        Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === key));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        localStorage.setItem('mg_tab', key);
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+        btn.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateTab(btn.dataset.tab); }
+        });
+      });
+
+      // Language events
+      btnEN.addEventListener('click', () => setLang('en'));
+      btnPT.addEventListener('click', () => setLang('pt'));
+
+      // Restore preferences
+      const savedLang = localStorage.getItem('mg_lang') || 'en';
+      const savedTab  = localStorage.getItem('mg_tab')  || 'vi';
+      setLang(savedLang);
+      activateTab(panels[savedTab] ? savedTab : 'vi');
+    })();
+  </script>
+</body>
+</html>
